@@ -1,59 +1,34 @@
-# Mateus Monteiro — portfólio pessoal
+# Portfólio de Mateus Monteiro
 
-**[Abrir o portfólio →](https://ceomontteiro.github.io/)**
+**[Abrir o site](https://ceomontteiro.github.io/)**
 
-Um portfólio dark, direto e pessoal. Três páginas: **Início**, **Projetos** e **Sobre/Contato**.
+Site de uma página, em laranja, preto e branco. O nome no topo é interativo: puxe a alça e as letras mudam de largura.
 
-## Experiência
+## Tecnologias
 
-- Retrato autoral em 2.5D: imagem com perspectiva e movimento por mola, acompanhando o mouse e o toque.
-- Vídeo ambiente original, com luz ciano e reprodução silenciosa. Pausa quando a aba fica oculta ou o movimento é reduzido.
-- React Bits: BlurText, Magnet e SpotlightCard, adaptados à composição.
-- Transições de página, navegação com indicador animado e abas acessíveis por teclado.
-- Fine Form em destaque. APISupplier e APIBuilder aparecem como experiências anteriores; os repositórios originais estão indisponíveis.
-- Layout responsivo, fontes locais e controle global de movimento.
+React, JavaScript, HTML, CSS e Tailwind CSS. O Vite gera os arquivos finais e o GitHub Actions publica no GitHub Pages.
 
-## Stack
+## Como rodar
 
-**React · Next.js · TypeScript · CSS · Tailwind CSS · Motion**
-
-Exportação estática para GitHub Pages. A arquitetura separa conteúdo, acesso aos dados e apresentação, sem exigir um servidor de aplicação.
-
-| Diretório                   | Responsabilidade                                               |
-| --------------------------- | -------------------------------------------------------------- |
-| `src/domain`                | Informações pessoais, projetos, stacks e limites da interação. |
-| `src/application`           | Acesso ao conteúdo apresentado.                                |
-| `src/components`            | Navegação, projetos, contato e componentes reutilizáveis.      |
-| `src/components/experience` | Retrato, vídeo, texto e transições.                            |
-| `src/components/react-bits` | Componentes React Bits com avisos e licença preservados.       |
-| `src/app`                   | Três rotas, composição, metadados e estilos.                   |
-| `public/media`              | Imagens e vídeo servidos pelo próprio site.                    |
-
-## Desenvolvimento
-
-Node.js 24 ou superior.
+Precisa do Node.js 22 ou superior.
 
 ```sh
-npm ci
-npm run dev
+npm install
+npm run dev      # abre o site para desenvolvimento
+npm test         # roda os testes
+npm run build    # gera a versão final em dist/
 ```
 
-O desenvolvimento usa a porta `4173`.
+## Onde mexer
 
-```sh
-npm test
-npm run typecheck
-npm run build
-```
+| Arquivo | O que tem |
+| :-- | :-- |
+| `src/data/portfolio.js` | Textos, tecnologias e links |
+| `src/components/` | Cada seção do site, uma por arquivo |
+| `src/lib/stretch.js` | Conta que transforma o arraste em largura de letra |
+| `src/index.css` | Cores, títulos e animações |
+| `scripts/prerender.js` | Deixa o HTML pronto antes de publicar |
 
-O build produz `out/`, adiciona `.nojekyll` e verifica as três rotas e os arquivos locais. O GitHub Actions publica essa pasta no GitHub Pages a cada atualização de código na branch `main`.
+## Créditos
 
-Edite `src/domain/portfolio.ts` para atualizar projetos, tecnologias e contato.
-
-## Mídia e créditos
-
-O retrato digital foi criado a partir das fotos de Mateus com a ferramenta de geração de imagens. A fotografia da página Sobre pertence a Mateus. O screenshot Fine Form registra seu próprio projeto. O vídeo foi criado por código, sem material de terceiros; pode ser regenerado com `node scripts/render-ambient.mjs` e `ffmpeg` instalado.
-
-React Bits por David Haz — [fonte oficial](https://github.com/DavidHDev/react-bits), [licença preservada](licenses/react-bits.md). Tipografia Manrope via Fontsource, com a licença incluída no pacote. A origem do retrato está documentada em [docs/visuals.md](docs/visuals.md).
-
-Sem analytics, cookies de rastreamento ou formulário que armazene dados. A preferência de movimento fica apenas no navegador.
+Fonte Archivo, via Fontsource. O retrato do topo é uma versão digital criada por IA a partir de fotos do Mateus.

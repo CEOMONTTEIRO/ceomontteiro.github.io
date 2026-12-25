@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-papaya: #ff8000;
+  --color-pista: #000000;
+  --color-papel: #ffffff;
+  --color-box: #e9ebee;
+  --color-cinza: #a4a9b0;
+  --color-grafite: #4a4f56;
+  --font-sans: "Archivo Variable", "Archivo", "Arial", sans-serif;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-pista);
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--color-pista);
+    color: var(--color-papaya);
+  }
+}
+
+/* Letras largas e pesadas: a voz dos títulos. */
+@utility titulo {
+  font-weight: 850;
+  font-stretch: 118%;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Ao passar o mouse ou focar, o elemento fica "selecionado" como num editor de design. */
+@utility selecionavel {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    pointer-events: none;
+    opacity: 0;
+    border: 2px solid currentColor;
+    --c: linear-gradient(currentColor, currentColor);
+    background:
+      var(--c) 0 0 / 6px 6px,
+      var(--c) 100% 0 / 6px 6px,
+      var(--c) 0 100% / 6px 6px,
+      var(--c) 100% 100% / 6px 6px;
+    background-repeat: no-repeat;
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::after {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+/* Tamanho do nome: na largura máxima ele ocupa a tela de ponta a ponta. */
+.nome {
+  font-size: calc((min(100vw, 100rem) - 3.5rem) / 4.75);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  padding: 0.09em 0.06em 0.09em 0.03em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nome {
+    animation: abrir 1.1s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  }
+  @keyframes abrir {
+    from {
+      font-stretch: 62%;
+    }
+  }
+  .linha-titulo {
+    transition: font-stretch 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .gaveta {
+    transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

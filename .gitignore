@@ -1,8 +1,5 @@
 node_modules/
-.next/
-out/
-.openai/
-.pnpm-store/
-*.tsbuildinfo
+dist/
+.ssr/
 .env*
 !.env.example

@@ -1,32 +1,27 @@
 {
   "name": "mateus-monteiro-portfolio",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Portfólio pessoal de Mateus Monteiro. Dark, direto e interativo.",
+  "description": "Portfólio pessoal de Mateus Monteiro, feito em React, JavaScript e Tailwind CSS.",
+  "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=22"
   },
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "build": "next build && node scripts/finalize-export.mjs && node scripts/verify-export.mjs",
-    "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test tests/*.test.mjs"
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && node scripts/prerender.js",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^5.2.0",
-    "next": "16.4.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "motion": "14.6.0"
+    "@fontsource-variable/archivo": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "4.3.3",
-    "@types/node": "^24.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "postcss": "^8.5.6",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5.9.3"
-  },
-  "type": "module"
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  }
 }
