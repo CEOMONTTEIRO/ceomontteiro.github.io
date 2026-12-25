@@ -1,102 +1,272 @@
 @import "tailwindcss";
 
 @theme {
+  --color-noite: #0b0705;
+  --color-brasa: #1d0e05;
   --color-papaya: #ff8000;
-  --color-pista: #000000;
-  --color-papel: #ffffff;
-  --color-box: #e9ebee;
-  --color-cinza: #a4a9b0;
-  --color-grafite: #4a4f56;
-  --font-sans: "Archivo Variable", "Archivo", "Arial", sans-serif;
-  --breakpoint-xs: 26rem;
+  --color-ambar: #ffb25e;
+  --color-creme: #fff5e8;
+  --font-sans: "Figtree Variable", Arial, sans-serif;
+  --font-titulo: "Unbounded Variable", Arial, sans-serif;
+  --font-nome: "Anton", Impact, sans-serif;
+  --font-mao: "Caveat Variable", cursive;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background: var(--color-pista);
+    background: var(--color-noite);
   }
   body {
     font-size: 1.0625rem;
-    line-height: 1.55;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
-  section[id] {
-    scroll-margin-top: 4rem;
+  #tecnologias {
+    scroll-margin-top: 4.5rem;
   }
   :focus-visible {
-    outline: 3px solid currentColor;
+    outline: 3px solid var(--color-papaya);
     outline-offset: 4px;
   }
   ::selection {
-    background: var(--color-pista);
-    color: var(--color-papaya);
+    background: var(--color-papaya);
+    color: var(--color-noite);
   }
 }
 
-/* Letras largas e pesadas: a voz dos títulos. */
 @utility titulo {
-  font-weight: 850;
-  font-stretch: 118%;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
-/* Ao passar o mouse ou focar, o elemento fica "selecionado" como num editor de design. */
-@utility selecionavel {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: -8px;
-    pointer-events: none;
-    opacity: 0;
-    border: 2px solid currentColor;
-    --c: linear-gradient(currentColor, currentColor);
-    background:
-      var(--c) 0 0 / 6px 6px,
-      var(--c) 100% 0 / 6px 6px,
-      var(--c) 0 100% / 6px 6px,
-      var(--c) 100% 100% / 6px 6px;
-    background-repeat: no-repeat;
-  }
-  &:focus-visible {
-    outline: none;
-  }
-  &:focus-visible::after {
-    opacity: 1;
-  }
-  @media (hover: hover) {
-    &:hover::after {
-      opacity: 1;
-    }
+/* ---------- Topo ---------- */
+.palco {
+  --px: 0;
+  --py: 0;
+  background:
+    radial-gradient(60% 50% at 50% 34%, #ff80008c, transparent 72%),
+    radial-gradient(45% 55% at 100% 0%, #ff80006b, transparent 70%),
+    radial-gradient(40% 45% at 0% 20%, #c4480052, transparent 70%),
+    #1d0e05;
+}
+.pontilhado {
+  background: radial-gradient(#ffffff2e 1.3px, transparent 1.5px) 0 0 / 26px 26px;
+  mask-image: linear-gradient(#000, transparent 65%);
+}
+.nome-gigante {
+  font-family: var(--font-nome);
+  font-size: min((100vw - 2.6rem) / 2.95, 54svh, 34rem);
+  line-height: 1;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.letra {
+  display: inline-block;
+  background: linear-gradient(#fff 45%, #ffd9ae 78%, #ff800000 104%);
+  background-clip: text;
+  color: transparent;
+}
+.camada-nome {
+  translate: calc(var(--px) * -26px) calc(var(--py) * -14px);
+  transition: translate 0.4s ease-out;
+}
+.retrato {
+  bottom: 13.5rem;
+  width: min(118vw, 34rem);
+  transform: translateX(-50%) translate(calc(var(--px) * 26px), calc(var(--py) * 12px));
+  transition: transform 0.4s ease-out;
+  mask-image: linear-gradient(#000 72%, transparent);
+}
+@media (min-width: 64rem) {
+  .retrato {
+    bottom: -1.5rem;
+    width: auto;
+    height: min(76%, 46rem);
+    mask-image: none;
   }
 }
-
-/* Tamanho do nome: na largura máxima ele ocupa a tela de ponta a ponta. */
-.nome {
-  font-size: calc((min(100vw, 100rem) - 3.5rem) / 4.75);
-  font-weight: 900;
-  line-height: 0.8;
-  letter-spacing: -0.045em;
-  padding: 0.09em 0.06em 0.09em 0.03em;
+.base-escura {
+  background: linear-gradient(transparent, #120903e0 58%, #0b0705);
+}
+@media (min-width: 64rem) {
+  .base-escura {
+    background: linear-gradient(transparent, #0b0705d9);
+  }
+}
+/* Notebooks baixos: menos texto e fundo mais escuro, para nada ficar ilegível. */
+@media (min-width: 64rem) and (max-height: 48rem) {
+  .resumo {
+    display: none;
+  }
+  .nome-gigante {
+    font-size: min((100vw - 2.6rem) / 2.95, 26rem);
+  }
+  .base-escura {
+    height: 56%;
+    background: linear-gradient(transparent, #0b0705e6 62%);
+  }
+}
+.vidro {
+  background: linear-gradient(150deg, #ffb25e40, #2b1506b3 55%);
+  border: 1px solid #ffffff2b;
+  backdrop-filter: blur(18px);
+}
+.cursor-texto {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  background: var(--color-papaya);
 }
 
+/* ---------- Sobre ---------- */
+.quadriculado {
+  background-image: radial-gradient(#0b070526 1.4px, transparent 1.6px);
+  background-size: 24px 24px;
+}
+/* Letra com contorno grosso, como um adesivo. */
+.contorno {
+  color: var(--color-noite);
+  -webkit-text-stroke: 12px #fff;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0 1.5px #0b0705) drop-shadow(0 0 1.5px #0b0705);
+}
+.selecao::before,
+.selecao::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  --q: linear-gradient(var(--color-noite) 0 0);
+  background:
+    var(--q) 0 0 / 12px 12px,
+    var(--q) 100% 0 / 12px 12px,
+    var(--q) 0 100% / 12px 12px,
+    var(--q) 100% 100% / 12px 12px;
+  background-repeat: no-repeat;
+}
+.selecao::after {
+  inset: -5px;
+  --q: linear-gradient(#fff 0 0);
+  background-size: 8px 8px;
+}
+
+/* ---------- Tecnologias ---------- */
+/* Cartão com cantos recortados, em formato de pasta. */
+.recorte {
+  --c: 14px;
+  clip-path: polygon(
+    0 calc(var(--c) * 2),
+    var(--c) var(--c),
+    16% var(--c),
+    calc(16% + var(--c)) 0,
+    calc(100% - var(--c)) 0,
+    100% var(--c),
+    100% calc(100% - var(--c)),
+    calc(100% - var(--c)) 100%,
+    calc(16% + var(--c)) 100%,
+    16% calc(100% - var(--c)),
+    var(--c) calc(100% - var(--c)),
+    0 calc(100% - var(--c) * 2)
+  );
+}
+
+/* ---------- Projeto e contato ---------- */
+.vitrine {
+  background:
+    radial-gradient(70% 90% at 85% 10%, #ffd08a, transparent 70%),
+    linear-gradient(160deg, #ffa033, #ff8000 45%, #e85d00);
+}
+.fogo {
+  background:
+    radial-gradient(38% 34% at 50% 26%, #ff8000a6, transparent 75%),
+    radial-gradient(40% 50% at 8% 78%, #c4380073, transparent 72%),
+    radial-gradient(45% 50% at 94% 70%, #ff80005e, transparent 72%),
+    #1d0e05;
+}
+.nome-rodape {
+  margin: 0.06em -1.25rem -0.3em;
+  font-family: var(--font-nome);
+  font-size: min(31vw, 34rem);
+  line-height: 1;
+  text-transform: uppercase;
+  background: linear-gradient(#ff8000 10%, #ff800000 82%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Movimento ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .nome {
-    animation: abrir 1.1s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  .letra {
+    animation: subir 0.9s calc(var(--i) * 70ms) cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
   }
-  @keyframes abrir {
-    from {
-      font-stretch: 62%;
-    }
+  .retrato {
+    animation: aparecer 1s 0.25s ease-out backwards;
   }
-  .linha-titulo {
-    transition: font-stretch 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  .cursor-texto {
+    animation: piscar 1.1s steps(1) infinite;
+  }
+  .flutua {
+    animation: flutuar 6s ease-in-out infinite;
+  }
+  .gira {
+    animation: girar 18s linear infinite;
+  }
+  .faixa {
+    animation: correr 45s linear infinite;
   }
   .gaveta {
-    transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @supports (animation-timeline: view()) {
+    .surge {
+      animation: surgir linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes subir {
+  from {
+    transform: translateY(35%) scaleY(1.25);
+    opacity: 0;
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes flutuar {
+  50% {
+    translate: 0 -14px;
+  }
+}
+@keyframes girar {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes correr {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes surgir {
+  from {
+    opacity: 0.2;
+    transform: translateY(60px) rotate(-1.5deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {

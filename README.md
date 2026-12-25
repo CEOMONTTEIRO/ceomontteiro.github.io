@@ -2,7 +2,7 @@
 
 **[Abrir o site](https://ceomontteiro.github.io/)**
 
-Site de uma página, em laranja, preto e branco. O nome no topo é interativo: puxe a alça e as letras mudam de largura.
+Site de uma página em laranja, preto e creme, com retrato em camadas, faixa em movimento, janelas desenhadas e adesivos que dá para arrastar.
 
 ## Tecnologias
 
@@ -25,10 +25,11 @@ npm run build    # gera a versão final em dist/
 | :-- | :-- |
 | `src/data/portfolio.js` | Textos, tecnologias e links |
 | `src/components/` | Cada seção do site, uma por arquivo |
-| `src/lib/stretch.js` | Conta que transforma o arraste em largura de letra |
+| `src/components/Shapes.jsx` | Ícones e desenhos em SVG |
+| `src/lib/` | Hora local e limite do arraste dos adesivos |
 | `src/index.css` | Cores, títulos e animações |
 | `scripts/prerender.js` | Deixa o HTML pronto antes de publicar |
 
 ## Créditos
 
-Fonte Archivo, via Fontsource. O retrato do topo é uma versão digital criada por IA a partir de fotos do Mateus.
+Fontes Anton, Unbounded, Figtree e Caveat, via Fontsource. O retrato do topo é uma versão digital criada por IA a partir de fotos do Mateus.

@@ -1,37 +1,44 @@
 import { useState } from "react";
 import { stack } from "../data/portfolio.js";
+import { AreaDrawing, Arrow, Sparkle } from "./Shapes.jsx";
 
 export default function Stack() {
   const [openId, setOpenId] = useState(stack[0].id);
 
   return (
-    <section id="tecnologias" className="bg-box text-pista">
-      <div className="mx-auto max-w-[100rem] px-5 py-16 md:px-7 md:py-28">
-        <h2 className="titulo text-[clamp(2rem,10vw,2.8rem)] md:text-6xl lg:text-7xl">Tecnologias</h2>
+    <section id="tecnologias" className="bg-creme pb-24 pt-8 text-noite lg:pb-36">
+      <div className="mx-auto max-w-[92rem] px-5 md:px-9">
+        <div className="flex items-end justify-between gap-6">
+          <h2 className="titulo text-[clamp(2rem,9vw,2.8rem)] md:text-6xl xl:text-7xl">
+            Do desenho <br />
+            <span className="text-papaya">ao deploy</span>
+          </h2>
+          <Sparkle className="flutua mb-2 size-12 shrink-0 text-papaya md:size-20" />
+        </div>
 
-        <div className="mt-8 md:mt-14">
-          {stack.map((group) => {
+        <ol className="mt-10 space-y-3 md:mt-16 md:space-y-4">
+          {stack.map((group, index) => {
             const open = openId === group.id;
             return (
-              <div key={group.id} className="border-t-2 border-pista last:border-b-2">
+              <li
+                key={group.id}
+                className={`recorte transition-colors duration-300 ${open ? "bg-noite text-creme" : "bg-white hover:bg-[#ffe2bd]"}`}
+              >
                 <h3>
                   <button
                     type="button"
                     aria-expanded={open}
                     aria-controls={`painel-${group.id}`}
                     onClick={() => setOpenId(open ? null : group.id)}
-                    className="flex w-full items-center justify-between gap-4 py-4 text-left md:py-5"
+                    className="flex w-full cursor-pointer items-center gap-4 px-5 pb-6 pt-8 text-left outline-offset-[-8px] md:px-10 md:pb-8 md:pt-10"
                   >
-                    <span
-                      className="linha-titulo text-3xl font-extrabold leading-none tracking-tight md:text-5xl"
-                      style={{ fontStretch: open ? "125%" : "75%" }}
-                    >
-                      {group.title}
+                    <span className={`w-9 font-semibold md:w-[14%] md:text-xl ${open ? "text-papaya" : "text-noite/60"}`}>
+                      {index + 1}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className={`size-5 shrink-0 border-2 border-pista ${open ? "bg-papaya" : "bg-papel"}`}
-                    />
+                    <span className="titulo flex-1 text-2xl md:text-4xl">{group.title}</span>
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-papaya text-noite md:size-14">
+                      <Arrow className={`size-6 transition-transform duration-300 ${open ? "rotate-90" : ""}`} />
+                    </span>
                   </button>
                 </h3>
 
@@ -42,24 +49,25 @@ export default function Stack() {
                   inert={!open}
                 >
                   <div className="overflow-hidden">
-                    <div className="grid gap-5 pb-8 pt-1 md:grid-cols-12 md:gap-8">
-                      <p className="max-w-[32rem] text-grafite md:col-span-5 md:text-lg">
-                        {group.description}
-                      </p>
-                      <ul className="flex flex-wrap gap-2.5 md:col-span-7 md:content-start">
-                        {group.items.map((item) => (
-                          <li key={item} className="bg-pista px-4 py-2 text-lg font-semibold text-papel">
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
+                    <div className="flex items-end justify-between gap-8 px-5 pb-10 md:px-10 md:pb-12 md:pl-[calc(14%+2.8rem)]">
+                      <div>
+                        <p className="max-w-[34rem] text-lg text-creme/80 md:text-xl">{group.description}</p>
+                        <ul className="mt-6 flex flex-wrap gap-2.5">
+                          {group.items.map((item) => (
+                            <li key={item} className="rounded-full border border-creme/35 px-4 py-2 font-semibold md:px-5 md:text-lg">
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <AreaDrawing id={group.id} className="hidden w-36 shrink-0 text-papaya md:block" />
                     </div>
                   </div>
                 </div>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </div>
     </section>
   );

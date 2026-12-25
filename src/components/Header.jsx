@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { profile, sections } from "../data/portfolio.js";
+import Button from "./Button.jsx";
+import { Logo } from "./Shapes.jsx";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -12,26 +14,41 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 bg-papaya text-pista">
-      <div className="mx-auto flex h-16 max-w-[100rem] items-center justify-between px-5 md:px-7">
-        <a href="#conteudo" className="py-2 text-lg font-extrabold tracking-tight">
-          {profile.name}
+    <header className="fixed inset-x-0 top-0 z-50 px-5 pt-5 md:px-9 md:pt-7">
+      <div className="mx-auto flex max-w-[92rem] items-center justify-between">
+        <a
+          href="#inicio"
+          aria-label={`${profile.name}, início`}
+          className="grid size-[3.25rem] place-items-center rounded-full border border-white/15 bg-noite text-papaya"
+        >
+          <Logo className="w-7" />
         </a>
 
-        <nav aria-label="Seções" className="hidden gap-9 md:flex">
+        <nav
+          aria-label="Seções"
+          className="absolute left-1/2 hidden -translate-x-1/2 gap-1 rounded-full border border-white/15 bg-noite/85 p-1.5 text-creme backdrop-blur-xl md:flex"
+        >
           {sections.map((section) => (
-            <a key={section.id} href={`#${section.id}`} className="selecionavel font-semibold">
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              className="rounded-full px-5 py-2.5 font-medium transition-colors hover:bg-papaya hover:text-noite"
+            >
               {section.label}
             </a>
           ))}
         </nav>
 
+        <Button href={`mailto:${profile.email}`} className="max-lg:hidden">
+          Fale comigo
+        </Button>
+
         <button
           type="button"
-          className="-mr-2 px-2 py-3 font-semibold md:hidden"
           aria-expanded={open}
           aria-controls="menu"
           onClick={() => setOpen(!open)}
+          className="h-[3.25rem] rounded-full border border-white/15 bg-noite px-6 font-semibold text-creme md:hidden"
         >
           {open ? "Fechar" : "Menu"}
         </button>
@@ -41,14 +58,14 @@ export default function Header() {
         id="menu"
         aria-label="Menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full bg-pista px-5 pb-6 pt-2 text-papel md:hidden"
+        className="mt-3 rounded-[1.75rem] border border-white/15 bg-noite p-3 text-creme md:hidden"
       >
         {sections.map((section) => (
           <a
             key={section.id}
             href={`#${section.id}`}
             onClick={() => setOpen(false)}
-            className="titulo block border-b border-white/20 py-4 text-3xl last:border-0"
+            className="titulo block rounded-2xl px-4 py-4 text-2xl active:bg-papaya active:text-noite"
           >
             {section.label}
           </a>
